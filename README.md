@@ -6,11 +6,15 @@ Positioning: **Everyone's plate. One grocery budget.**
 
 The free planner opens at https://larder-ae2b.apps.grok.bot (no sign-up required).
 
-Household Pro is listed as coming soon ($5.99/mo or $44.99/yr). This site has no payment links.
+Household Pro is $5.99/mo or $44.99/yr per household, checked out on Whop:
+
+- Larder Pro Monthly ($5.99/mo): https://whop.com/checkout/plan_bM9Ibzb1zrmwC
+- Larder Pro Annual ($44.99/yr): https://whop.com/checkout/plan_qn3QNx1c0EIxc
 
 ## Pages
 
-- `/` landing page with a labeled sample Sunday ledger
+- `/` landing page with a labeled sample Sunday ledger and the Free vs. Pro comparison
+- `/mealime-alternative/` Switching from Mealime (linked from the footer and listed in the sitemap)
 - `/privacy/`
 - `/terms/`
 - `/disclaimer/`

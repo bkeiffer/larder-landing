@@ -19,8 +19,9 @@
 <meta name="twitter:title" content="Larder — Everyone's plate. One grocery budget.">
 <meta name="twitter:description" content="Family, toddler and guest meal planning with exact per-person portions and one grocery budget.">
 <meta name="twitter:image" content="https://larder-kitchen.pages.dev/assets/og.png">
-<meta name="theme-color" content="#1b120e">
+<meta name="theme-color" content="#faf7f2">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="preload" href="/assets/fonts/literata.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/source-sans-3.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css">
@@ -33,12 +34,31 @@
   "operatingSystem": "Web browser",
   "url": "https://larder-kitchen.pages.dev/",
   "description": "Household meal planner for adults, toddlers and scheduled guests. Builds a full-day week with per-person portions in grams, ounces and cups, a grocery cart checked against a weekly budget, and Sunday and Wednesday prep.",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD",
-    "description": "Free forever core planner. No sign-up required to start."
-  }
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "Free forever core planner. No sign-up required to start."
+    },
+    {
+      "@type": "Offer",
+      "name": "Household Pro monthly",
+      "price": "5.99",
+      "priceCurrency": "USD",
+      "url": "https://whop.com/checkout/plan_bM9Ibzb1zrmwC",
+      "description": "Household Pro, $5.99 per month per household."
+    },
+    {
+      "@type": "Offer",
+      "name": "Household Pro yearly",
+      "price": "44.99",
+      "priceCurrency": "USD",
+      "url": "https://whop.com/checkout/plan_qn3QNx1c0EIxc",
+      "description": "Household Pro, $44.99 per year per household."
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -58,13 +78,8 @@
     },
     {
       "@type": "Question",
-      "name": "What happened to Mealime?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Mealime was discontinued on October 21, 2026. Its notice points users to Meals Hub in Albertsons Companies grocery apps. Larder is an independent planner and is not affiliated with Mealime or Albertsons." }
-    },
-    {
-      "@type": "Question",
-      "name": "Is Household Pro available to buy?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Not yet. The core planner is free. Household Pro is coming soon at $5.99 per month or $44.99 per year. There is no checkout on this page." }
+      "name": "What does Household Pro cost?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The core planner is free. Household Pro is $5.99 per month or $44.99 per year, per household." }
     },
     {
       "@type": "Question",
@@ -81,15 +96,15 @@
   <div class="wrap top-in">
     <a class="brand" href="/" aria-label="Larder home">
       <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="17" r="11" fill="none" stroke="#e08a68" stroke-width="2"/>
-        <circle cx="16" cy="17" r="6.5" fill="none" stroke="#f2a23a" stroke-width="1.5"/>
-        <path d="M16 4.5v3" stroke="#e08a68" stroke-width="2"/>
+        <rect x="2" y="2" width="28" height="28" rx="7" fill="#2f6f4e"/>
+        <circle cx="16" cy="17" r="9" fill="none" stroke="#faf7f2" stroke-width="2"/>
+        <circle cx="16" cy="17" r="4.5" fill="none" stroke="#f2b49c" stroke-width="1.5"/>
       </svg>
       <span class="brand-name">Larder</span>
     </a>
     <nav class="nav" aria-label="Primary">
       <a class="hide-sm" href="#sample">Sample Sunday</a>
-      <a class="hide-sm" href="#mealime">After Mealime</a>
+      <a class="hide-sm" href="#week">How it works</a>
       <a class="hide-sm" href="#pricing">Pricing</a>
       <a class="btn" href="https://larder-ae2b.apps.grok.bot">Plan my week free</a>
     </nav>
@@ -106,12 +121,15 @@
           <a class="btn" href="https://larder-ae2b.apps.grok.bot">Plan my week free</a>
           <a class="text-link" href="#sample">See a sample Sunday</a>
         </div>
-        <p class="hero-note">No sign-up needed to start.</p>
+        <p class="hero-note">No sign-up needed to start. Free forever.</p>
       </div>
 
       <figure class="ledger" id="sample">
         <div class="ledger-head">
-          <h2>Sunday, Dec 27</h2>
+          <div>
+            <h2>Sunday, Dec 27</h2>
+            <p class="ledger-people">You, Adult 2 and Toddler</p>
+          </div>
           <span class="sample-tag">Sample household</span>
         </div>
 
@@ -122,13 +140,12 @@
           </div>
           <p class="budget-label" id="store-note">Walmart estimate</p>
         </div>
+        <div class="meter" aria-hidden="true"><span id="cart-meter" style="width:55%"></span></div>
         <div class="stores" role="group" aria-label="Sample store comparison">
-          <button class="store" type="button" data-store="Walmart" data-total="$176.04" aria-pressed="true">Walmart $176.04</button>
-          <button class="store" type="button" data-store="Fry's" data-total="$191.55" aria-pressed="false">Fry's $191.55</button>
-          <button class="store" type="button" data-store="Costco" data-total="$160.74" aria-pressed="false">Costco $160.74</button>
+          <button class="store" type="button" data-store="Walmart" data-total="$176.04" data-pct="55" aria-pressed="true">Walmart $176.04</button>
+          <button class="store" type="button" data-store="Fry's" data-total="$191.55" data-pct="60" aria-pressed="false">Fry's $191.55</button>
+          <button class="store" type="button" data-store="Costco" data-total="$160.74" data-pct="50" aria-pressed="false">Costco $160.74</button>
         </div>
-
-        
 
         <article class="meal" data-meal="breakfast">
           <div class="meal-top">
@@ -190,12 +207,12 @@
           </ul>
         </article>
 
-        <figcaption class="sample-tag" style="margin-top:12px;white-space:normal">Sample week from the Larder demo household: you, a second adult, and a toddler. Not a live plan, and not a nutrition result.</figcaption>
+        <figcaption class="sample-tag">Sample week from the Larder demo household: you, a second adult, and a toddler. Not a live plan, and not a nutrition result.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="week-title">
+  <section class="section" id="week" aria-labelledby="week-title">
     <div class="wrap">
       <h2 id="week-title">Portions for each person. One cart for the week.</h2>
       <p class="section-intro">Larder plans the full day for the people at the table, then keeps the grocery cart tied to the budget you set.</p>
@@ -233,57 +250,53 @@
     </div>
   </section>
 
-  <section class="section" id="mealime" aria-labelledby="mealime-title">
+  <section class="section" id="pricing" aria-labelledby="pricing-title">
     <div class="wrap">
-      <h2 id="mealime-title">If you planned with Mealime</h2>
-      <p class="section-intro">Mealime was discontinued on October 21, 2026. Mealime's notice points people to Meals Hub, available in Albertsons Companies grocery apps, and says Meals Hub is free, including recipes that had been part of Mealime Pro.</p>
-      <div class="compare-wrap">
-        <table class="compare">
+      <div class="pricing-head">
+        <h2 id="pricing-title">Free vs. Pro, priced per household.</h2>
+        <p class="section-intro">Start free with no sign-up. Upgrade to Household Pro monthly or yearly when you want saved weeks, sync and fuller exports.</p>
+      </div>
+      <div class="ptable-wrap">
+        <table class="ptable">
           <thead>
             <tr>
-              <th scope="col">Planning need</th>
-              <th scope="col">Meals Hub, the replacement Mealime names</th>
-              <th scope="col">Larder</th>
+              <td class="pt-corner"><span class="pt-corner-label">What each plan includes</span></td>
+              <th scope="col" class="pt-plan pt-free">
+                <span class="pt-name">Free</span>
+                <span class="pt-price">$0<small>forever</small></span>
+                <span class="pt-note">No sign-up needed to start.</span>
+                <a class="btn" href="https://larder-ae2b.apps.grok.bot">Plan my week free</a>
+              </th>
+              <th scope="col" class="pt-plan pt-pro" colspan="2">
+                <span class="pt-name">Household Pro</span>
+                <div class="pt-pro-grid">
+                  <div class="pt-opt">
+                    <span class="pt-price">$5.99<small>/mo</small></span>
+                    <span class="pt-note">Per household, billed monthly.</span>
+                    <a class="btn btn-secondary" href="https://whop.com/checkout/plan_bM9Ibzb1zrmwC" data-whop-plan="pro-monthly">Get Pro monthly</a>
+                  </div>
+                  <div class="pt-opt pt-opt-year">
+                    <span class="pt-price">$44.99<small>/yr</small></span>
+                    <span class="pt-note">About $3.75/mo. <span class="save">Save 37%</span></span>
+                    <a class="btn" href="https://whop.com/checkout/plan_qn3QNx1c0EIxc" data-whop-plan="pro-annual">Get Pro yearly</a>
+                  </div>
+                </div>
+              </th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <th scope="row">Day-by-day calendar</th>
-              <td>A September 2026 Plan to Eat review of Meals Hub says there is no calendar option for planning.</td>
-              <td class="larder">Plans by day, from breakfast through dinner, including AM and PM snacks.</td>
-            </tr>
-            <tr>
-              <th scope="row">Household size</th>
-              <td>The same review says serving sizes are limited to preset options of 2, 4, or 6.</td>
-              <td class="larder">Sizes each person's portion, including a toddler plate, and can add a scheduled guest.</td>
-            </tr>
-            <tr>
-              <th scope="row">Grocery budget and stores</th>
-              <td>That review says grocery pickup and delivery are only available through Albertsons-owned stores.</td>
-              <td class="larder">Keeps a weekly grocery budget and compares the sample cart across Walmart, Fry's and Costco. It does not place a store order for you.</td>
-            </tr>
+            <tr><th scope="row">Full-day weekly plan, breakfast through dinner</th><td>Up to 4 people</td><td colspan="2">Included</td></tr>
+            <tr><th scope="row">Toddler plates and per-person portions</th><td>Included</td><td colspan="2">Included</td></tr>
+            <tr><th scope="row">Guest meals</th><td>1 per week</td><td colspan="2">Unlimited guests and events</td></tr>
+            <tr><th scope="row">Budget target and shop list with store estimates</th><td>Included</td><td colspan="2">Included</td></tr>
+            <tr><th scope="row">Sunday batch prep and Wednesday reset</th><td>Included</td><td colspan="2">Included</td></tr>
+            <tr><th scope="row">Log and kitchen pack copy or print</th><td>Included</td><td colspan="2">Included</td></tr>
+            <tr><th scope="row">Saved weeks and history</th><td class="pt-no"><span aria-hidden="true">—</span><span class="sr-only">Not included</span></td><td colspan="2">Included</td></tr>
+            <tr><th scope="row">Cross-device and live household sync</th><td class="pt-no"><span aria-hidden="true">—</span><span class="sr-only">Not included</span></td><td colspan="2">Included</td></tr>
+            <tr><th scope="row">Nutrition-target optimization with fix suggestions</th><td class="pt-no"><span aria-hidden="true">—</span><span class="sr-only">Not included</span></td><td colspan="2">Included</td></tr>
+            <tr><th scope="row">Pantry-aware planning and full exports</th><td class="pt-no"><span aria-hidden="true">—</span><span class="sr-only">Not included</span></td><td colspan="2">Included</td></tr>
           </tbody>
         </table>
-      </div>
-      <p class="sources">Sources: <a href="https://www.mealime.com/closing">Mealime's closing notice</a> and <a href="https://www.plantoeat.com/blog/2026/09/meals-hub-review-pros-and-cons/">Plan to Eat's Meals Hub review</a>. Larder is not affiliated with Mealime, Meals Hub, or Albertsons.</p>
-    </div>
-  </section>
-
-  <section class="section" id="pricing" aria-labelledby="pricing-title">
-    <div class="wrap">
-      <h2 id="pricing-title">The core planner is free.</h2>
-      <p class="section-intro">Household Pro is not on sale yet. There is no checkout on this page.</p>
-      <div class="plans">
-        <div class="plan">
-          <h3>Free forever core planner</h3>
-          <p>Full-day weekly plan for the household, including toddler plates, the budget, the shop list with store comparison, prep, and the log. No sign-up needed to start.</p>
-          <p class="price">$0</p>
-        </div>
-        <div class="plan">
-          <h3>Household Pro</h3>
-          <p>Coming soon. Planned for saved weeks, household sync, and fuller exports. Not available to purchase from this page.</p>
-          <p class="price"><span>Coming soon</span><br><span>$5.99/mo or $44.99/yr</span></p>
-        </div>
       </div>
     </div>
   </section>
@@ -301,12 +314,8 @@
           <p>Yes. Family presets include Adult, Teen, Kid and Toddler, with toddler-friendly plates. You can also schedule named guests by day and meal.</p>
         </details>
         <details>
-          <summary>What happened to Mealime?</summary>
-          <p>Mealime was discontinued on October 21, 2026. Its notice points users to Meals Hub in Albertsons Companies grocery apps. Larder is an independent planner and is not affiliated with Mealime or Albertsons.</p>
-        </details>
-        <details>
-          <summary>Is Household Pro available to buy?</summary>
-          <p>Not yet. The core planner is free. Household Pro is coming soon at $5.99 per month or $44.99 per year. There is no checkout on this page.</p>
+          <summary>What does Household Pro cost?</summary>
+          <p>The core planner is free. Household Pro is $5.99 per month or $44.99 per year, per household. See <a href="#pricing">Free vs. Pro</a>.</p>
         </details>
         <details>
           <summary>Are the portions and nutrition figures medical advice?</summary>
@@ -322,6 +331,7 @@
       <p>Open Larder, set who is eating, and build the week against your grocery budget.</p>
       <div class="hero-actions">
         <a class="btn" href="https://larder-ae2b.apps.grok.bot">Plan my week free</a>
+        <a class="text-link" href="#pricing">Compare Free and Pro</a>
       </div>
     </div>
   </section>
@@ -330,15 +340,15 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <p style="margin:0;font-family:var(--font-display);font-size:22px;color:var(--text)">Larder</p>
-      <nav aria-label="Legal">
+      <p class="foot-brand">Larder</p>
+      <nav aria-label="Footer">
+        <a href="/mealime-alternative/">Switching from Mealime</a>
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
         <a href="/disclaimer/">Disclaimer</a>
       </nav>
     </div>
     <p>Kitchen plans stay in your browser. This site serves its own fonts and sets no cookies. If cookieless Cloudflare Web Analytics is enabled, it records aggregate page views without cookies. No advertising trackers.</p>
-    <p>Larder is not affiliated with, endorsed by, or sponsored by Mealime, Meals Hub, or Albertsons Companies. Those names are used only to describe a public product change.</p>
     <p>Portion, nutrition, allergy and toddler-feeding figures are estimates, not medical or pediatric advice. Always verify ingredients for allergies and age-appropriate choking safety.</p>
   </div>
 </footer>
