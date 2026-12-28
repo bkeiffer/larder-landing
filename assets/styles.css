@@ -452,3 +452,34 @@ table.ptable { width: 100%; border-collapse: collapse; font-size: 16px; }
   .ledger-head { flex-direction: column; gap: var(--space-1); }
   .ledger-head .sample-tag { padding-top: 0; }
 }
+
+/* ===== v4: Living Kitchen Memory pricing, 404 ===== */
+.pt-kind { display: block; font-size: 15px; font-weight: 600; color: var(--text-muted); margin: var(--space-2) 0 0; }
+.pt-kind + .pt-note { margin-top: var(--space-1); }
+.pt-pro .pt-kind { color: var(--accent-strong); }
+.ptable tbody tr.pt-group th { font-family: var(--font-body); font-size: 14px; font-weight: 700; letter-spacing: 0; color: var(--accent-strong); background: var(--surface-tint); padding-block: var(--space-2); }
+.ptable tbody td.pt-no { color: var(--text-muted); }
+.ptable tbody td.pt-no > span[aria-hidden] { margin-right: var(--space-1); }
+.pricing-foot { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); margin-top: var(--space-5); }
+.pricing-foot p { margin: 0; font-size: 15px; color: var(--text-muted); max-width: 60ch; }
+.pricing-foot a { color: var(--accent-strong); }
+
+.notfound { padding-block: var(--space-20) var(--space-24); }
+.notfound-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-16); align-items: start; }
+.notfound-code { margin: 0 0 var(--space-3); font-size: 15px; font-weight: 700; color: var(--accent-secondary-text); }
+.notfound h1 { font-family: var(--font-display); font-weight: 560; font-size: clamp(38px, 4.6vw, 64px); line-height: 1.06; letter-spacing: -0.02em; margin: 0 0 var(--space-5); max-width: 14ch; }
+.notfound .lede { max-width: 48ch; }
+.notfound-links dt a { color: var(--accent-strong); text-decoration: none; }
+.notfound-links dt a:hover { text-decoration: underline; }
+@media (max-width: 960px) {
+  .notfound { padding-block: var(--space-12) var(--space-16); }
+  .notfound-grid { grid-template-columns: 1fr; gap: var(--space-10); }
+  .pricing-foot { grid-template-columns: 1fr; gap: var(--space-3); }
+}
+@media (max-width: 760px) {
+  .ptable tbody tr.pt-group { display: block; padding: var(--space-2) var(--space-4); background: var(--surface-tint); }
+  .ptable tbody tr.pt-group th { padding: 0; background: transparent; }
+}
+
+/* Initial sample meter width (kept out of inline style so style-src can stay self-only). */
+.meter .meter-fill-55 { width: 55%; }
