@@ -100,6 +100,14 @@
     },
     {
       "@type": "Question",
+      "name": "How long is Free kitchen data kept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Larder keeps the kitchen on its server, and this browser also keeps a local copy that has no expiry timer. A Free kitchen is not deleted just because time passes. When the app loads a Free kitchen after its saved week is no longer the current Sunday to Saturday week, or when you start a fresh week free, Larder saves one server snapshot of the household details, pantry, plan, guests, and price overrides, then clears those active records. Saving a snapshot deletes any earlier snapshot for that kitchen, so only the latest snapshot remains. If the kitchen turns on Household Pro before 30 days have passed since that snapshot was saved, the snapshot is restored. After 30 days, it is not restored. Larder does not run a scheduled job that deletes an expired snapshot. Custom meals, food-log entries, and coach messages are not cleared by that Free reset. Canceling Pro does not delete the kitchen. Pro stays on through the end of the paid period, and after that the next Free week change uses the same Free reset."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "How do I turn on Pro after paying, and how do I cancel?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -358,6 +366,10 @@
         <details>
           <summary>What happens on Free when a new week starts?</summary>
           <p>Free starts the new week fresh: your household details, pantry leftovers and past weeks are not carried over, and you set up the new week again. Nothing is deleted at that point. Larder keeps an inactive copy for 30 days, so if you upgrade to Household Pro within 30 days, your household, pantry and past weeks are restored. Your current week's plan, list, recipes and downloads are always free.</p>
+        </details>
+        <details>
+          <summary>How long is Free kitchen data kept?</summary>
+          <p>Larder keeps the kitchen on its server, and this browser also keeps a local copy that has no expiry timer. A Free kitchen is not deleted just because time passes. When the app loads a Free kitchen after its saved week is no longer the current Sunday to Saturday week, or when you start a fresh week free, Larder saves one server snapshot of the household details, pantry, plan, guests, and price overrides, then clears those active records. Saving a snapshot deletes any earlier snapshot for that kitchen, so only the latest snapshot remains. If the kitchen turns on Household Pro before 30 days have passed since that snapshot was saved, the snapshot is restored. After 30 days, it is not restored. Larder does not run a scheduled job that deletes an expired snapshot. Custom meals, food-log entries, and coach messages are not cleared by that Free reset. Canceling Pro does not delete the kitchen. Pro stays on through the end of the paid period, and after that the next Free week change uses the same Free reset.</p>
         </details>
         <details>
           <summary>How do I turn on Pro after paying, and how do I cancel?</summary>
